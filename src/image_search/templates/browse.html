@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% set title = "Browse" %}
+{% set active = "browse" %}
+{% block content %}
+<section class="panel">
+  <p class="meta">Indexed records: {{ total }} / Direct images: {{ images|length }}</p>
+  <p class="meta">Database: {{ config.db_path }}</p>
+</section>
+<h2>Current Directory Images</h2>
+<section class="grid">
+  {% for image in images %}
+  <article class="card">
+    <img class="thumb" src="/image?path={{ image.rel_path|urlencode }}" alt="{{ image.name }}">
+    <div class="body">
+      <p class="name">{{ image.name }}</p>
+      <p class="path">{{ image.rel_path }}</p>
+      <p class="score">{{ "indexed" if image.rel_path in indexed else "not indexed" }}</p>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+<h2>Index Records</h2>
+<table>
+  <thead><tr><th>Image</th><th>Name</th><th>Path</th><th>Embedding</th><th>Vector</th></tr></thead>
+  <tbody>
+    {% for record in records %}
+    <tr>
+      <td><img class="row-thumb" src="/image?path={{ record.rel_path|urlencode }}" alt="{{ record.name }}"></td>
+      <td>{{ record.name }}</td>
+      <td>{{ record.rel_path }}</td>
+      <td>{{ record.embedding_provider }} / {{ record.embedding_model }}</td>
+      <td>{{ record.embedding_dimension }} dims {{ record.vector_preview }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

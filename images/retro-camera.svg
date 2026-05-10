@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="retro camera">
+  <rect width="640" height="480" fill="#d8d2c3"/>
+  <rect x="104" y="146" width="432" height="242" rx="18" fill="#252525"/>
+  <rect x="104" y="146" width="432" height="82" rx="18" fill="#6f7966"/>
+  <rect x="156" y="112" width="122" height="48" rx="12" fill="#252525"/>
+  <circle cx="320" cy="272" r="92" fill="#111"/>
+  <circle cx="320" cy="272" r="66" fill="#3c4e5a"/>
+  <circle cx="320" cy="272" r="32" fill="#101820"/>
+  <circle cx="438" cy="188" r="24" fill="#f0d36a"/>
+  <rect x="142" y="182" width="74" height="26" rx="6" fill="#f6f1e5"/>
+</svg>

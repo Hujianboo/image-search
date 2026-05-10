@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% set title = "Status" %}
+{% set active = "home" %}
+{% block content %}
+<section class="panel">
+  <h2>Status</h2>
+  <p class="meta">Directory: {{ config.cwd }}</p>
+  <p class="meta">Database: {{ config.db_path }}</p>
+  <p class="meta">Images: {{ image_count }}</p>
+  <p class="meta">Index records: {{ stats.count }}</p>
+  <p class="meta">Store: sqlite</p>
+  <p class="meta">Embedding: {{ provider.provider_id }} / {{ provider.model_id }} / {{ provider.dimension }} dims / {{ provider.device }}</p>
+  {% if not provider.installed and provider.install_hint %}
+  <p class="error">{{ provider.install_hint }}</p>
+  {% endif %}
+  <form method="post" action="/reindex">
+    <button class="primary" type="submit">Reindex</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% set title = "Search" %}
+{% set active = "search" %}
+{% block content %}
+<form class="search" method="get" action="/search">
+  <input name="q" value="{{ query }}" placeholder="搜索当前目录图片" autofocus>
+  <select name="limit">
+    {% for value in [4, 8, 12, 20, 50] %}
+    <option value="{{ value }}" {% if value == limit %}selected{% endif %}>{{ value }}</option>
+    {% endfor %}
+  </select>
+  <button class="primary" type="submit">Search</button>
+</form>
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+{% if query and not error %}
+<p class="meta">Query: {{ query }} / {{ results|length }} results</p>
+{% endif %}
+<section class="grid">
+  {% for result in results %}
+  <article class="card">
+    <img class="thumb" src="/image?path={{ result.rel_path|urlencode }}" alt="{{ result.name }}">
+    <div class="body">
+      <p class="name">{{ result.name }}</p>
+      <p class="path">{{ result.rel_path }}</p>
+      {% if result.tags %}<p class="small">{{ result.tags }}</p>{% endif %}
+      <p class="score">score {{ "%.4f"|format(result.score) }}</p>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% if not query %}
+<p class="meta">Enter a query to browse matching images from the current directory index.</p>
+{% endif %}
+{% endblock %}

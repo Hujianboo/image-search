@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="green tea cup">
+  <rect width="640" height="480" fill="#e7efe2"/>
+  <ellipse cx="310" cy="344" rx="176" ry="38" fill="#becbb2"/>
+  <path d="M182 178 H438 L410 336 H210 Z" fill="#f8faf0"/>
+  <ellipse cx="310" cy="178" rx="128" ry="34" fill="#f8faf0"/>
+  <ellipse cx="310" cy="176" rx="104" ry="23" fill="#82a957"/>
+  <path d="M438 218 C520 216 536 320 426 306" fill="none" stroke="#f8faf0" stroke-width="26" stroke-linecap="round"/>
+  <path d="M260 138 C244 108 292 98 276 68" fill="none" stroke="#7a8f64" stroke-width="10" stroke-linecap="round"/>
+  <path d="M324 132 C306 98 356 86 338 52" fill="none" stroke="#7a8f64" stroke-width="10" stroke-linecap="round"/>
+</svg>

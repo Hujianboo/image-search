@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="summer beach">
+  <rect width="640" height="480" fill="#9dd6df"/>
+  <circle cx="520" cy="92" r="48" fill="#f7c948"/>
+  <rect y="300" width="640" height="180" fill="#e7c46f"/>
+  <path d="M0 250 C120 220 220 280 340 250 S540 222 640 256 L640 320 L0 320 Z" fill="#257f8f"/>
+  <path d="M0 280 C140 250 240 312 360 282 S548 254 640 290 L640 336 L0 336 Z" fill="#f5f0dc" opacity=".9"/>
+  <path d="M116 350 L170 224 L224 350 Z" fill="#ffffff"/>
+  <path d="M170 224 L224 350 L294 350 Z" fill="#d94435"/>
+  <rect x="166" y="208" width="8" height="168" fill="#7c4a2d"/>
+</svg>

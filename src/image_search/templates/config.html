@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% set title = "Config" %}
+{% set active = "config" %}
+{% block content %}
+<section class="panel">
+  <h2>Config</h2>
+  <p class="meta">Directory: {{ config.cwd }}</p>
+  <p class="meta">Config: {{ config.config_path }}</p>
+  <p class="meta">Database: {{ config.db_path }}</p>
+  <p class="meta">Labels: {{ config.labels_path }}</p>
+  <p class="meta">Extensions: {{ ", ".join(config.image_extensions) }}</p>
+  <p class="meta">Embedding: {{ config.embedding.provider }} / {{ config.embedding.model }} / {{ config.embedding.device }}</p>
+  <p class="meta">Store: {{ config.store_backend }}</p>
+  <p class="meta">Server: {{ config.host }}:{{ config.port }}</p>
+</section>
+{% endblock %}

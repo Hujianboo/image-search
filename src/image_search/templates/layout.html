@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or "image-search" }}</title>
+  <style>
+    :root { color-scheme: light; --bg: #f6f7f9; --ink: #1f2937; --muted: #667085; --line: #d0d5dd; --panel: #fff; --accent: #0f766e; --danger: #b42318; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 24px; border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; z-index: 1; }
+    h1 { margin: 0; font-size: 18px; letter-spacing: 0; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    nav a, button { height: 38px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 8px; padding: 0 12px; background: #fff; color: var(--ink); text-decoration: none; font: inherit; font-weight: 650; }
+    button.primary, nav a.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    main { width: min(1180px, calc(100vw - 32px)); margin: 24px auto 40px; }
+    .meta { color: var(--muted); overflow-wrap: anywhere; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+    .card, .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .panel { padding: 16px; }
+    .thumb { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #eef2f6; }
+    .body { padding: 12px; }
+    .name { margin: 0 0 6px; font-weight: 750; overflow-wrap: anywhere; }
+    .score, .path, .small { margin: 0; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+    form.search { display: grid; grid-template-columns: minmax(0, 1fr) 110px 96px; gap: 10px; margin-bottom: 16px; }
+    input, select { height: 40px; border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; font: inherit; background: #fff; color: var(--ink); }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 13px; }
+    tr:last-child td { border-bottom: 0; }
+    .row-thumb { width: 76px; height: 56px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); }
+    .error { color: var(--danger); }
+    @media (max-width: 720px) { header { align-items: flex-start; flex-direction: column; padding: 14px; } main { width: calc(100vw - 24px); } form.search { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>image-search</h1>
+    <nav>
+      <a href="/" class="{{ 'active' if active == 'home' else '' }}">Status</a>
+      <a href="/search" class="{{ 'active' if active == 'search' else '' }}">Search</a>
+      <a href="/browse" class="{{ 'active' if active == 'browse' else '' }}">Browse</a>
+      <a href="/config" class="{{ 'active' if active == 'config' else '' }}">Config</a>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>
